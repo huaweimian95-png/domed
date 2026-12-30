@@ -551,8 +551,11 @@ class DomeDaemon:
 
     @Pyro4.expose
     def status(self):
-        """Query the latest status."""
+        """Return the latest status dictionary, or None before the first dome update."""
         with self._status_lock:
+            if self._status_time is None:
+                return None
+
             date = self._status_time.strftime('%Y-%m-%dT%H:%M:%SZ')
             heartbeat_date = self._heartbeat_date.strftime('%Y-%m-%dT%H:%M:%SZ')
             closed = self._shutter_a == DomeShutterStatus.Closed and \
