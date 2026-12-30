@@ -71,6 +71,10 @@ def print_status(config, _):
     with config.daemon.connect() as dome:
         status = dome.status()
 
+    if status is None:
+        print('error: dome status unavailable, waiting for the first update')
+        return -1
+
     date = datetime.datetime.strptime(status['date'], '%Y-%m-%dT%H:%M:%SZ')
     heartbeat_date = datetime.datetime.strptime(status['heartbeat_date'], '%Y-%m-%dT%H:%M:%SZ')
     eng_mode = '[red]ENABLED[/red]' if status['engineering_mode'] else '[green]DISABLED[/green]'
